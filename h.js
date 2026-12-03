@@ -8,35 +8,37 @@ window.Rysuj_Wzor=(kolor, stopien)=>{
 		var cni = 1;
 		for (var i = 0; i < stopien - 1; i++) cni *= 2;
 		cni -= 0.5;
-		var x = w / 2 + cni * h + cni * m, y = cn.height / 2 + cni * h + cni  * m;
+		// Hilbert's curve starts drawing from the right-down corner
+		// as on HTML Canvas the Y axis is directed downwards
+		var x = w / 2 + cni * h, y = cn.height / 2 + cni * h;
 		A(stopien, 0);
 
 		function A(st, i) {
 			if (st == 0) return;
-			D(st - 1, i + 1); c.beginPath(); c.moveTo(x + m, y); x -= h + m; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
-			A(st - 1, i + 1); c.beginPath(); c.moveTo(x, y + m); y -= h + m; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
-			A(st - 1, i + 1); c.beginPath(); c.moveTo(x - m, y); x += h + m; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
+			D(st - 1, i + 1); c.beginPath(); c.moveTo(x + m, y); x -= h; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
+			A(st - 1, i + 1); c.beginPath(); c.moveTo(x, y + m); y -= h; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
+			A(st - 1, i + 1); c.beginPath(); c.moveTo(x - m, y); x += h; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
 			B(st - 1, i + 1);
 		}
 		function B(st, i) {
 			if (st == 0) return;
-			C(st - 1, i + 1); c.beginPath(); c.moveTo(x, y - m); y += h + m; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
-			B(st - 1, i + 1); c.beginPath(); c.moveTo(x - m, y); x += h + m; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
-			B(st - 1, i + 1); c.beginPath(); c.moveTo(x, y + m); y -= h + m; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
+			C(st - 1, i + 1); c.beginPath(); c.moveTo(x, y - m); y += h; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
+			B(st - 1, i + 1); c.beginPath(); c.moveTo(x - m, y); x += h; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
+			B(st - 1, i + 1); c.beginPath(); c.moveTo(x, y + m); y -= h; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
 			A(st - 1, i + 1);
 		}
 		function C(st, i) {
 			if (st == 0) return;
-			B(st - 1, i + 1); c.beginPath(); c.moveTo(x - m, y); x += h + m; c.lineTo(x, y);  c.strokeStyle = cls[i]; c.stroke(); c.closePath();
-			C(st - 1, i + 1); c.beginPath(); c.moveTo(x, y - m); y += h + m; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
-			C(st - 1, i + 1); c.beginPath(); c.moveTo(x + m, y); x -= h + m; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
+			B(st - 1, i + 1); c.beginPath(); c.moveTo(x - m, y); x += h; c.lineTo(x, y);  c.strokeStyle = cls[i]; c.stroke(); c.closePath();
+			C(st - 1, i + 1); c.beginPath(); c.moveTo(x, y - m); y += h; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
+			C(st - 1, i + 1); c.beginPath(); c.moveTo(x + m, y); x -= h; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
 			D(st - 1, i + 1);
 		}
 		function D(st, i) {
 			if (st == 0) return;
-			A(st - 1, i + 1); c.beginPath(); c.moveTo(x, y + m); y -= h + m; c.lineTo(x, y);c.strokeStyle = cls[i]; c.stroke(); c.closePath();
-			D(st - 1, i + 1); c.beginPath(); c.moveTo(x + m, y); x -= h + m; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
-			D(st - 1, i + 1); c.beginPath(); c.moveTo(x, y - m); y += h + m; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
+			A(st - 1, i + 1); c.beginPath(); c.moveTo(x, y + m); y -= h; c.lineTo(x, y);c.strokeStyle = cls[i]; c.stroke(); c.closePath();
+			D(st - 1, i + 1); c.beginPath(); c.moveTo(x + m, y); x -= h; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
+			D(st - 1, i + 1); c.beginPath(); c.moveTo(x, y - m); y += h; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
 			C(st - 1, i + 1);
 		}
 	})

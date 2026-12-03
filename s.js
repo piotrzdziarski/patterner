@@ -8,38 +8,39 @@ window.Rysuj_Wzor=(kolor, stopien)=>{
 		ld.classList.remove("db");
 		var cni = 2;
 		for (var i = 0; i < stopien; i++) cni *= 2;
-		var x = (w/2) - cni * h - cni * (3 / 4) * m + 2 * h + 2 * m, y = (cn.height / 2) + cni * h + cni * (3 / 4) * m - h - m;
-		A(stopien, 1); c.beginPath(); c.moveTo(x - m, y + m); x += h + m; y -= h + m; c.lineTo(x, y); c.strokeStyle = "#" + kolor; c.stroke();
-		B(stopien, 1); c.beginPath(); c.moveTo(x + m, y + m); x -= h + m; y -= h + m; c.lineTo(x, y); c.strokeStyle = "#" + kolor; c.stroke();
-		C(stopien, 1); c.beginPath(); c.moveTo(x + m, y - m); x -= h + m; y += h + m; c.lineTo(x, y); c.strokeStyle = "#" + kolor; c.stroke(); 
-		D(stopien, 1); c.beginPath(); c.moveTo(x - m, y - m); x += h + m; y += h + m; c.lineTo(x, y); c.strokeStyle = "#" + kolor; c.stroke();
+		var x = (w/2) - cni * h + 2 * h, y = (cn.height / 2) + cni * h - h;
+		console.log(x, y, cni);
+		A(stopien, 1); c.beginPath(); c.moveTo(x - m, y + m); x += h; y -= h; c.lineTo(x, y); c.strokeStyle = "#" + kolor; c.stroke();
+		B(stopien, 1); c.beginPath(); c.moveTo(x + m, y + m); x -= h; y -= h; c.lineTo(x, y); c.strokeStyle = "#" + kolor; c.stroke();
+		C(stopien, 1); c.beginPath(); c.moveTo(x + m, y - m); x -= h; y += h; c.lineTo(x, y); c.strokeStyle = "#" + kolor; c.stroke(); 
+		D(stopien, 1); c.beginPath(); c.moveTo(x - m, y - m); x += h; y += h; c.lineTo(x, y); c.strokeStyle = "#" + kolor; c.stroke();
 
 		function A(st, i) {
 			if (st == 0) return;
-			A(st - 1, i + 1); c.beginPath(); c.moveTo(x - m, y + m); x += h + m; y -= h + m; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
-			B(st - 1, i + 1); c.beginPath(); c.moveTo(x - m, y); x += 2 * h + m; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
-			D(st - 1, i + 1); c.beginPath(); c.moveTo(x - m, y - m); x += h + m; y += h + m; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
+			A(st - 1, i + 1); c.beginPath(); c.moveTo(x - m, y + m); x += h; y -= h; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
+			B(st - 1, i + 1); c.beginPath(); c.moveTo(x - m, y); x += 2 * h; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
+			D(st - 1, i + 1); c.beginPath(); c.moveTo(x - m, y - m); x += h; y += h; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
 			A(st - 1, i + 1);
 		}
 		function B(st, i) {
 			if (st == 0) return;
-			B(st - 1, i + 1); c.beginPath(); c.moveTo(x + m, y + m); x -= h + m; y -= h + m; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
-			C(st - 1, i + 1); c.beginPath(); c.moveTo(x, y + m); y -= 2 * h + m; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
-			A(st - 1, i + 1); c.beginPath(); c.moveTo(x - m, y + m); x += h + m; y -= h + m; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
+			B(st - 1, i + 1); c.beginPath(); c.moveTo(x + m, y + m); x -= h; y -= h; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
+			C(st - 1, i + 1); c.beginPath(); c.moveTo(x, y + m); y -= 2 * h; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
+			A(st - 1, i + 1); c.beginPath(); c.moveTo(x - m, y + m); x += h; y -= h; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
 			B(st - 1, i + 1);
 		}
 		function C(st, i) {
 			if (st == 0) return;
-			C(st - 1, i + 1); c.beginPath(); c.moveTo(x + m, y - m); x -= h + m; y += h + m; c.lineTo(x, y);  c.strokeStyle = cls[i]; c.stroke(); c.closePath();
-			D(st - 1, i + 1); c.beginPath(); c.moveTo(x + m, y); x -= 2 * h + m; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
-			B(st - 1, i + 1); c.beginPath(); c.moveTo(x + m, y + m); x -= h + m; y -= h + m; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
+			C(st - 1, i + 1); c.beginPath(); c.moveTo(x + m, y - m); x -= h; y += h; c.lineTo(x, y);  c.strokeStyle = cls[i]; c.stroke(); c.closePath();
+			D(st - 1, i + 1); c.beginPath(); c.moveTo(x + m, y); x -= 2 * h; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
+			B(st - 1, i + 1); c.beginPath(); c.moveTo(x + m, y + m); x -= h; y -= h; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
 			C(st - 1, i + 1);
 		}
 		function D(st, i) {
 			if (st == 0) return;
-			D(st - 1, i + 1); c.beginPath(); c.moveTo(x - m, y - m); x += h + m; y += h + m; c.lineTo(x, y);c.strokeStyle = cls[i]; c.stroke(); c.closePath();
-			A(st - 1, i + 1); c.beginPath(); c.moveTo(x, y - m); y += 2 * h + m; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
-			C(st - 1, i + 1); c.beginPath(); c.moveTo(x + m, y - m); x -= h + m; y += h + m; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
+			D(st - 1, i + 1); c.beginPath(); c.moveTo(x - m, y - m); x += h; y += h; c.lineTo(x, y);c.strokeStyle = cls[i]; c.stroke(); c.closePath();
+			A(st - 1, i + 1); c.beginPath(); c.moveTo(x, y - m); y += 2 * h; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
+			C(st - 1, i + 1); c.beginPath(); c.moveTo(x + m, y - m); x -= h; y += h; c.lineTo(x, y); c.strokeStyle = cls[i]; c.stroke(); c.closePath();
 			D(st - 1, i + 1);
 		}
 	})
